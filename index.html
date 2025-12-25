@@ -1,0 +1,1278 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="MobileOptimized" content="width">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>PKBI Rembang - Perkumpulan Keluarga Berencana Indonesia Cabang Rembang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #dbeafe;
+            --accent: #2563eb;
+            --light: #ffffff;
+            --gray: #f3f4f6;
+            --dark-gray: #6b7280;
+            --text: #1f2937;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9fafb;
+            /* Prevent zoom on input focus on iOS */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            font-size: 1rem;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(30, 64, 175, 0.4);
+            outline: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover,
+        .btn-outline:focus {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            outline: none;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 70;
+            font-size: 1.1rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            margin: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            touch-action: manipulation;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary);
+            background-color: rgba(30, 64, 175, 0.05);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 0.5rem;
+            border-radius: 6px;
+            touch-action: manipulation;
+        }
+
+        .mobile-toggle:hover,
+        .mobile-toggle:focus {
+            background-color: rgba(30, 64, 175, 0.1);
+            outline: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -25%;
+            left: -10%;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .vision, .mission {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .vision:hover, .mission:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .vision h4, .mission h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+        }
+
+        .values {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 1.3rem;
+            background: var(--secondary);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .value-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.4rem;
+        }
+
+        .value-card h4 {
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+            font-size: 1.15rem;
+        }
+
+        /* Services Section - FIXED LOGO POSITION */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        /* FIXED: Repositioned service icon container */
+        .service-icon-container {
+            display: flex;
+            justify-content: center;
+            padding: 24px 0 16px;
+        }
+
+        .service-icon {
+            background: var(--primary);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .service-card p {
+            padding: 0 1.2rem 1.2rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Programs Section */
+        .programs {
+            background-color: var(--secondary);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-img {
+            height: 160px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .gallery-content {
+            background: white;
+            padding: 1.3rem;
+        }
+
+        .gallery-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+            font-size: 1.3rem;
+        }
+
+        /* Articles Section */
+        .article-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .article-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .article-img {
+            height: 150px;
+            background: linear-gradient(135deg, #0ea5e9, #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.7rem;
+            font-size: 1.25rem;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-text h4 {
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.9rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2.5rem 0 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-logo h2 {
+            font-size: 1.6rem;
+            margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            opacity: 0;
+        }
+
+        .animate.active {
+            animation: fadeInUp 0.7s ease forwards;
+        }
+
+        /* Mobile-specific optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            .nav-links a,
+            .mobile-toggle,
+            .service-card,
+            .value-card,
+            .gallery-item,
+            .article-card {
+                transition: none;
+            }
+            
+            .btn:hover,
+            .nav-links a:hover,
+            .service-card:hover,
+            .value-card:hover,
+            .gallery-item:hover,
+            .article-card:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* Ensure touch targets are large enough */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+                min-width: 44px;
+                min-height: 44px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 65px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 65px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 1.5rem;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links a {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+                min-height: 48px;
+            }
+            
+            .btn {
+                min-height: 48px;
+                padding: 12px 24px;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                padding: 5rem 0 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            
+            .hero p {
+                font-size: 1.05rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.9rem;
+            }
+        }
+
+        /* Fix for iOS input zoom */
+        @media screen and (max-width: 768px) {
+            input[type="email"],
+            input[type="text"],
+            input[type="tel"],
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-area">
+    <img src="images.jpg" alt="">
+    <span></span>
+</div>
+
+                    <div class="logo-text">
+                        <h1></h1>
+                        <p>Keluarga Berencana Indonesia</p>
+                    </div>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#hero">Beranda</a>
+                    <a href="#about">Tentang Kami</a>
+                    <a href="#services">Layanan</a>
+                    <a href="#programs">Program</a>
+                    <a href="#articles">Edukasi</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bersama PKBI Rembang, Mewujudkan Keluarga Sehat dan Sejahtera</h1>
+                <p>Edukasi kesehatan reproduksi, keluarga berencana, dan pemberdayaan masyarakat untuk generasi yang lebih sehat dan berkelanjutan.</p>
+                <div class="hero-btns">
+                    <a href="#about" class="btn btn-primary">Tentang Kami</a>
+                    <a href="#services" class="btn btn-outline">Layanan Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="animate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang PKBI Rembang</h2>
+                <p>Organisasi yang berdedikasi untuk meningkatkan kesehatan reproduksi dan kesejahteraan keluarga di Kabupaten Rembang</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Siapa Kami</h3>
+                    <p>PKBI Cabang Rembang adalah bagian dari Perkumpulan Keluarga Berencana Indonesia yang berdiri sejak tahun 1957. Kami hadir di Rembang sebagai mitra strategis pemerintah daerah dalam mewujudkan masyarakat yang sehat, cerdas, dan sejahtera melalui program-program edukasi dan pelayanan kesehatan reproduksi.</p>
+                    <p>Dengan komitmen pada prinsip hak asasi manusia, kesetaraan gender, dan keberlanjutan, PKBI Rembang terus berinovasi dalam menjawab tantangan kesehatan masyarakat modern.</p>
+                    
+                    <div class="vision-mission">
+                        <div class="vision">
+                            <h4><i class="fas fa-eye"></i> Visi</h4>
+                            <p>Masyarakat Rembang yang sehat, mandiri, dan berkeluarga sejahtera melalui pemberdayaan dalam bidang kesehatan reproduksi.</p>
+                        </div>
+                        <div class="mission">
+                            <h4><i class="fas fa-bullseye"></i> Misi</h4>
+                            <p>Meningkatkan akses layanan kesehatan reproduksi, memberikan edukasi berbasis bukti, dan mendorong kebijakan yang mendukung kesejahteraan keluarga.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="values">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Edukatif</h4>
+                        <p>Menyampaikan informasi berbasis ilmiah dengan pendekatan yang mudah dipahami oleh semua kalangan.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Inklusif</h4>
+                        <p>Memberikan layanan tanpa diskriminasi, menghormati keberagaman latar belakang masyarakat.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Berkelanjutan</h4>
+                        <p>Mengembangkan program yang dapat dipertahankan jangka panjang dengan melibatkan partisipasi aktif masyarakat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="animate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Kami</h2>
+                <p>Kami menyediakan berbagai layanan edukasi dan konseling untuk mendukung kesehatan reproduksi dan kesejahteraan keluarga</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-container">
+                        <div class="service-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                    </div>
+                    <h3>Edukasi Kesehatan Reproduksi</h3>
+                    <p>Penyuluhan komprehensif tentang kesehatan reproduksi, pencegahan HIV/AIDS, dan kesehatan seksual yang aman serta bertanggung jawab.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-container">
+                        <div class="service-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <h3>Konseling Keluarga Berencana</h3>
+                    <p>Layanan konseling KB yang komprehensif, termasuk pemilihan metode kontrasepsi yang sesuai, manajemen kesuburan, dan perencanaan kehamilan.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-container">
+                        <div class="service-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                    </div>
+                    <h3>Program Remaja & Generasi Muda</h3>
+                    <p>Pendidikan kesehatan reproduksi remaja, life skills training, dan pendampingan untuk membentuk generasi muda yang sehat dan bertanggung jawab.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-container">
+                        <div class="service-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                    </div>
+                    <h3>Pendampingan Masyarakat</h3>
+                    <p>Pemberdayaan masyarakat melalui pelatihan kader, pendampingan kelompok, dan pengembangan kapasitas organisasi masyarakat lokal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="programs animate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program & Kegiatan</h2>
+                <p>Program unggulan yang kami laksanakan untuk mendukung visi dan misi organisasi</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <span>Kegiatan Penyuluhan di Sekolah</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Edukasi Remaja Sehat</h3>
+                        <p>Program edukasi kesehatan reproduksi bagi siswa SMA/SMK di Kabupaten Rembang.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <span>Pelatihan Kader KB</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Pelatihan Kader KB</h3>
+                        <p>Peningkatan kapasitas kader KB desa dalam memberikan layanan konseling dan edukasi.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img">
+                        <span>Kegiatan Posyandu Remaja</span>
+                    </div>
+                    <div class="gallery-content">
+                        <h3>Posyandu Remaja</h3>
+                        <p>Pelayanan kesehatan reproduksi dan konseling bagi remaja di tingkat desa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="articles animate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Artikel & Edukasi</h2>
+                <p>Informasi kesehatan terkini untuk mendukung keluarga sehat dan sejahtera</p>
+            </div>
+            <div class="article-cards">
+                <div class="article-card">
+                    <div class="article-img">
+                        Kesehatan Reproduksi
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 15 Des 2025</span>
+                            <span><i class="far fa-user"></i> Tim Edukasi PKBI</span>
+                        </div>
+                        <h3>Pentingnya Pemeriksaan Kesehatan Reproduksi Berkala</h3>
+                        <p>Pemeriksaan rutin dapat mendeteksi dini gangguan kesehatan reproduksi dan mencegah komplikasi serius.</p>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                        Keluarga Berencana
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 10 Des 2025</span>
+                            <span><i class="far fa-user"></i> Bidan Senior PKBI</span>
+                        </div>
+                        <h3>Memilih Metode KB yang Tepat Sesuai Kebutuhan</h3>
+                        <p>Panduan memilih kontrasepsi yang sesuai dengan kondisi kesehatan, usia, dan rencana keluarga.</p>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div class="article-img">
+                        Remaja Sehat
+                    </div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 5 Des 2025</span>
+                            <span><i class="far fa-user"></i> Psikolog PKBI</span>
+                        </div>
+                        <h3>Membangun Komunikasi Terbuka tentang Seksualitas dengan Remaja</h3>
+                        <p>Strategi efektif bagi orang tua dalam membicarakan kesehatan reproduksi dengan anak remaja.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="animate">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Jangan ragu untuk menghubungi kami jika Anda membutuhkan informasi lebih lanjut atau ingin berkolaborasi</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Informasi Kontak</h3>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>pkbicabangrembang3@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Alamat</h4>
+                            <p>Kantor PKBI Cabang Rembang<br>Kabupaten Rembang, Jawa Tengah</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Jam Operasional</h4>
+                            <p>Senin - Jumat: 08.00 - 16.00 WIB<br>Sabtu: 08.00 - 12.00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" autocomplete="off">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                        <div id="successMessage" class="success-message">
+                            Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">PK</div>
+                    <h2>PKBI Rembang</h2>
+                </div>
+                <p>Perkumpulan Keluarga Berencana Indonesia Cabang Rembang</p>
+                <p>pkbicabangrembang3@gmail.com</p>
+                <div class="footer-links">
+                    <a href="#hero">Beranda</a>
+                    <a href="#about">Tentang Kami</a>
+                    <a href="#services">Layanan</a>
+                    <a href="#contact">Kontak</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 PKBI Rembang. Hak Cipta Dilindungi.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile-safe smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const navLinks = document.getElementById('navLinks');
+                    navLinks.classList.remove('active');
+                    
+                    // Scroll with offset for fixed header
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle with proper touch handling
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change icon based on state
+            if (navLinks.classList.contains('active')) {
+                mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+                mobileToggle.setAttribute('aria-label', 'Close navigation menu');
+            } else {
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+            }
+        });
+
+        // Close mobile menu when clicking a nav link on mobile
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+                }
+            });
+        });
+
+        // Animation on scroll - optimized for mobile performance
+        const animateElements = document.querySelectorAll('.animate');
+        
+        // Use IntersectionObserver for better performance
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Stop observing once animated to improve performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Contact form submission - prevent double submission
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (name && email && subject && message) {
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Hide success message after 4 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 4000);
+            } else {
+                alert('Mohon lengkapi semua field yang diperlukan.');
+            }
+        });
+
+        // Header scroll effect - optimized for mobile
+        const header = document.getElementById('header');
+        
+        let ticking = false;
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    if (window.scrollY > 50) {
+                        header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                        header.style.background = 'white';
+                    } else {
+                        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                        header.style.background = 'white';
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Touch-friendly hover effects for mobile
+        const interactiveElements = document.querySelectorAll('.service-card, .value-card, .gallery-item, .article-card, .btn');
+        
+        interactiveElements.forEach(element => {
+            // Add touchstart for immediate feedback on mobile
+            element.addEventListener('touchstart', function() {
+                this.classList.add('touch-active');
+            }, { passive: true });
+            
+            element.addEventListener('touchend', function() {
+                this.classList.remove('touch-active');
+            }, { passive: true });
+        });
+
+        // Prevent iOS zoom on form inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Force 16px font size to prevent iOS zoom
+                    if (this.tagName === 'INPUT' || this.tagName === 'TEXTAREA') {
+                        this.style.fontSize = '16px';
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    // Restore original font size
+                    this.style.fontSize = '';
+                });
+            });
+        });
+
+        // Handle orientation change for better mobile experience
+        window.addEventListener('orientationchange', function() {
+            // Force reflow to fix layout issues
+            document.body.style.display = 'none';
+            setTimeout(function() {
+                document.body.style.display = '';
+            }, 10);
+        });
+    </script>
+</body>
+</html>
+```
